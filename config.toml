@@ -1,0 +1,99 @@
+theme = "autumn"
+
+[editor]
+auto-save = true
+auto-format = true
+color-modes = true
+completion-replace = true
+cursorcolumn = false
+mouse = false
+line-number = "relative"
+cursorline = true
+scrolloff = 5
+auto-completion = true
+auto-info = true
+bufferline = "multiple"
+true-color = true
+
+[editor.whitespace.render]
+space = "none"
+nbsp = "none"
+tab = "none"
+newline = "none"
+
+[editor.whitespace.characters]
+space = "·"
+nbsp = "⍽"
+tab = "→"
+newline = "⏎"
+tabpad = "·" # Tabs will look like "→···" (depending on tab width)
+
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.file-picker]
+hidden = false
+git-ignore = false
+
+[editor.soft-wrap]
+enable = true
+max-wrap = 10
+max-indent-retain = 40
+
+
+[editor.statusline]
+left = [
+  "mode",
+  "spacer",
+  "version-control",
+  "spacer",
+  "separator",
+  "file-name",
+  "file-modification-indicator"
+]
+right = [
+  "spinner",
+  "spacer",
+  "workspace-diagnostics",
+  "separator",
+  "spacer",
+  "diagnostics",
+  "position",
+  "file-encoding",
+  "file-line-ending",
+  "file-type"
+]
+separator = "╎"
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"
+
+
+
+[editor.lsp]
+display-messages = true  # show LSP messages in statusline
+
+
+[editor.indent-guides]
+render = true
+character = "╎" # Some characters that work well: "▏", "┆", "┊", "╎"
+skip-levels = 1
+
+[keys.normal]
+"K" = "insert_newline"
+"A-j" = ["extend_to_line_bounds", "delete_selection", "paste_after"]
+"A-k" = ["extend_to_line_bounds", "delete_selection", "move_line_up", "paste_before"]
+"C-s" = ":w"
+"C-q" = ":q"
+"V" = ["goto_first_nonwhitespace", "extend_to_line_end"]
+
+[keys.normal.g]
+"q"= ":bc"
+"Q" = ":bc!"
+
+[keys.insert]
+"C-space" = "completion"
+"C-p" = "kill_to_line_end"

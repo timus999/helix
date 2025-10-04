@@ -1,0 +1,35 @@
+# -------------------------------
+# Per-language setup
+# -------------------------------
+[[language]]
+name = "rust"
+auto-format = true
+language-servers = [ "rust-analyzer" ]
+
+[[language]]
+name = "typescript"
+language-servers = [ "typescript-language-server" ]
+
+[[language]]
+name = "javascript"
+language-servers = [ "typescript-language-server" ]
+
+[[language]]
+name = "python"
+auto-format = true
+language-servers = [ "pyright" ]
+formatter = { command = "black", args = ["-"] }
+
+# -------------------------------
+# Language server definitions
+# -------------------------------
+[language-server.rust-analyzer]
+command = "rust-analyzer"
+
+[language-server.typescript-language-server]
+command = "typescript-language-server"
+args = ["--stdio"]
+
+[language-server.pyright]
+command = "pyright-langserver"
+args = ["--stdio"]
